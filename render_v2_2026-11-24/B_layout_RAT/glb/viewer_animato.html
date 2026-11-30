@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leantech – RAT 30° animato</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --bg:#eceef0; --fg:#1d2329; --acc:#0f6cbd; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  header { padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  header h1 { font-size:16px; margin:0 12px 0 0; font-weight:600; }
+  button { border:1px solid #b8c0c8; background:#fff; padding:6px 14px; border-radius:999px; cursor:pointer; font:inherit; }
+  model-viewer { width:100%; height:calc(100% - 96px); background:radial-gradient(circle at 50% 35%, #fafafa, #d9dde1); --progress-bar-color:var(--acc); }
+  footer { padding:6px 16px; font-size:12px; color:#58636d; }
+</style></head>
+<body>
+<header><h1>Leantech – trasferitore RAT 30° (animato)</h1><button id="pp">Pausa</button><button id="top">Vista dall'alto</button><button id="obl">Vista 3/4</button></header>
+<model-viewer id="mv" src="RAT_zona_animata.glb" alt="Zona del trasferitore RAT con colli deviati a 30 gradi" camera-controls autoplay animation-name="ciclo"
+  camera-orbit="35deg 58deg auto" shadow-intensity="1" shadow-softness="0.9" exposure="0.9" environment-image="neutral" tone-mapping="aces" interaction-prompt="none"></model-viewer>
+<footer>Anteprima animata da file CAD (RAT) con nastri schematici. Il movimento dei colli e la rotazione delle ruote sono illustrativi.</footer>
+<script>
+  const mv = document.getElementById("mv"), pp = document.getElementById("pp");
+  pp.onclick = () => { if (mv.paused) { mv.play(); pp.textContent = "Pausa"; } else { mv.pause(); pp.textContent = "Riprendi"; } };
+  document.getElementById("top").onclick = () => { mv.cameraOrbit = "0deg 8deg auto"; };
+  document.getElementById("obl").onclick = () => { mv.cameraOrbit = "35deg 58deg auto"; };
+</script></body></html>
