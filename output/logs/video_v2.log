@@ -1,0 +1,14 @@
+frame totali 350 (9.0s orbita + 1.0s pausa + 4.0s zoom a 25 fps)
+00:14.324  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:53.211  render           | Saved: 'work/video_frames_v2/frame_0000.jpg'
+frame 0/349 39s  az 62.0 dist 20.8
+01:27.459  render           | Saved: 'work/video_frames_v2/frame_0001.jpg'
+frame 1/349 34s  az 62.0 dist 20.8
+02:02.421  render           | Saved: 'work/video_frames_v2/frame_0002.jpg'
+frame 2/349 35s  az 62.1 dist 20.8
+02:39.000  render           | Saved: 'work/video_frames_v2/frame_0003.jpg'
+frame 3/349 37s  az 62.2 dist 20.8
+03:13.838  render           | Saved: 'work/video_frames_v2/frame_0004.jpg'
+frame 4/349 35s  az 62.3 dist 20.8
+03:46.302  render           | Saved: 'work/video_frames_v2/frame_0005.jpg'
+frame 5/349 32s  az 62.5 dist 20.8
