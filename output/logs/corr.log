@@ -76,3 +76,413 @@ frame 35/239 17s
 frame 36/239 17s
 10:22.413  render           | Saved: 'work/film_v3/frame_0037.jpg'
 frame 37/239 18s
+10:38.657  render           | Saved: 'work/film_v3/frame_0038.jpg'
+frame 38/239 16s
+10:54.951  render           | Saved: 'work/film_v3/frame_0039.jpg'
+frame 39/239 16s
+11:11.791  render           | Saved: 'work/film_v3/frame_0040.jpg'
+frame 40/239 17s
+11:27.957  render           | Saved: 'work/film_v3/frame_0041.jpg'
+frame 41/239 16s
+11:43.874  render           | Saved: 'work/film_v3/frame_0042.jpg'
+frame 42/239 16s
+12:01.116  render           | Saved: 'work/film_v3/frame_0043.jpg'
+frame 43/239 17s
+12:17.834  render           | Saved: 'work/film_v3/frame_0044.jpg'
+frame 44/239 17s
+12:34.596  render           | Saved: 'work/film_v3/frame_0045.jpg'
+frame 45/239 17s
+12:51.255  render           | Saved: 'work/film_v3/frame_0046.jpg'
+frame 46/239 17s
+13:09.291  render           | Saved: 'work/film_v3/frame_0047.jpg'
+frame 47/239 18s
+13:26.774  render           | Saved: 'work/film_v3/frame_0048.jpg'
+frame 48/239 17s
+13:43.621  render           | Saved: 'work/film_v3/frame_0049.jpg'
+frame 49/239 17s
+14:00.543  render           | Saved: 'work/film_v3/frame_0050.jpg'
+frame 50/239 17s
+14:18.738  render           | Saved: 'work/film_v3/frame_0051.jpg'
+frame 51/239 18s
+14:37.412  render           | Saved: 'work/film_v3/frame_0052.jpg'
+frame 52/239 19s
+frame totali 240 (10.0s a 24 fps)
+00:24.576  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:43.112  render           | Saved: 'work/film_v3/frame_0053.jpg'
+frame 53/239 19s
+01:01.979  render           | Saved: 'work/film_v3/frame_0054.jpg'
+frame 54/239 19s
+01:20.355  render           | Saved: 'work/film_v3/frame_0055.jpg'
+frame 55/239 18s
+01:40.631  render           | Saved: 'work/film_v3/frame_0056.jpg'
+frame 56/239 20s
+01:59.771  render           | Saved: 'work/film_v3/frame_0057.jpg'
+frame 57/239 19s
+02:19.869  render           | Saved: 'work/film_v3/frame_0058.jpg'
+frame 58/239 20s
+02:39.648  render           | Saved: 'work/film_v3/frame_0059.jpg'
+frame 59/239 20s
+03:00.584  render           | Saved: 'work/film_v3/frame_0060.jpg'
+frame 60/239 21s
+03:20.928  render           | Saved: 'work/film_v3/frame_0061.jpg'
+frame 61/239 20s
+03:43.032  render           | Saved: 'work/film_v3/frame_0062.jpg'
+frame 62/239 22s
+04:02.347  render           | Saved: 'work/film_v3/frame_0063.jpg'
+frame 63/239 19s
+04:22.750  render           | Saved: 'work/film_v3/frame_0064.jpg'
+frame 64/239 20s
+04:43.255  render           | Saved: 'work/film_v3/frame_0065.jpg'
+frame 65/239 21s
+05:04.583  render           | Saved: 'work/film_v3/frame_0066.jpg'
+frame 66/239 21s
+05:24.809  render           | Saved: 'work/film_v3/frame_0067.jpg'
+frame 67/239 20s
+05:44.135  render           | Saved: 'work/film_v3/frame_0068.jpg'
+frame 68/239 19s
+06:03.742  render           | Saved: 'work/film_v3/frame_0069.jpg'
+frame 69/239 20s
+06:23.973  render           | Saved: 'work/film_v3/frame_0070.jpg'
+frame 70/239 20s
+06:44.302  render           | Saved: 'work/film_v3/frame_0071.jpg'
+frame 71/239 20s
+07:04.291  render           | Saved: 'work/film_v3/frame_0072.jpg'
+frame 72/239 20s
+07:24.120  render           | Saved: 'work/film_v3/frame_0073.jpg'
+frame 73/239 20s
+07:43.274  render           | Saved: 'work/film_v3/frame_0074.jpg'
+frame 74/239 19s
+08:03.283  render           | Saved: 'work/film_v3/frame_0075.jpg'
+frame 75/239 20s
+08:23.425  render           | Saved: 'work/film_v3/frame_0076.jpg'
+frame 76/239 20s
+08:43.771  render           | Saved: 'work/film_v3/frame_0077.jpg'
+frame 77/239 20s
+09:04.932  render           | Saved: 'work/film_v3/frame_0078.jpg'
+frame 78/239 21s
+09:25.846  render           | Saved: 'work/film_v3/frame_0079.jpg'
+frame 79/239 21s
+09:47.179  render           | Saved: 'work/film_v3/frame_0080.jpg'
+frame 80/239 21s
+10:09.944  render           | Saved: 'work/film_v3/frame_0081.jpg'
+frame 81/239 23s
+10:32.567  render           | Saved: 'work/film_v3/frame_0082.jpg'
+frame 82/239 23s
+10:54.350  render           | Saved: 'work/film_v3/frame_0083.jpg'
+frame 83/239 22s
+11:16.497  render           | Saved: 'work/film_v3/frame_0084.jpg'
+frame 84/239 22s
+11:38.442  render           | Saved: 'work/film_v3/frame_0085.jpg'
+frame 85/239 22s
+12:00.325  render           | Saved: 'work/film_v3/frame_0086.jpg'
+frame 86/239 22s
+12:21.589  render           | Saved: 'work/film_v3/frame_0087.jpg'
+frame 87/239 21s
+12:43.969  render           | Saved: 'work/film_v3/frame_0088.jpg'
+frame 88/239 22s
+13:05.724  render           | Saved: 'work/film_v3/frame_0089.jpg'
+frame 89/239 22s
+13:28.381  render           | Saved: 'work/film_v3/frame_0090.jpg'
+frame 90/239 23s
+13:49.604  render           | Saved: 'work/film_v3/frame_0091.jpg'
+frame 91/239 21s
+14:10.625  render           | Saved: 'work/film_v3/frame_0092.jpg'
+frame 92/239 21s
+14:32.368  render           | Saved: 'work/film_v3/frame_0093.jpg'
+frame 93/239 22s
+14:54.388  render           | Saved: 'work/film_v3/frame_0094.jpg'
+frame 94/239 22s
+15:16.590  render           | Saved: 'work/film_v3/frame_0095.jpg'
+frame 95/239 22s
+15:38.940  render           | Saved: 'work/film_v3/frame_0096.jpg'
+frame 96/239 22s
+16:00.869  render           | Saved: 'work/film_v3/frame_0097.jpg'
+frame 97/239 22s
+16:23.588  render           | Saved: 'work/film_v3/frame_0098.jpg'
+frame 98/239 23s
+16:45.089  render           | Saved: 'work/film_v3/frame_0099.jpg'
+frame 99/239 21s
+17:06.599  render           | Saved: 'work/film_v3/frame_0100.jpg'
+frame 100/239 22s
+17:27.884  render           | Saved: 'work/film_v3/frame_0101.jpg'
+frame 101/239 21s
+17:49.089  render           | Saved: 'work/film_v3/frame_0102.jpg'
+frame 102/239 21s
+18:10.718  render           | Saved: 'work/film_v3/frame_0103.jpg'
+frame 103/239 22s
+18:32.303  render           | Saved: 'work/film_v3/frame_0104.jpg'
+frame 104/239 22s
+18:54.675  render           | Saved: 'work/film_v3/frame_0105.jpg'
+frame 105/239 22s
+19:16.719  render           | Saved: 'work/film_v3/frame_0106.jpg'
+frame 106/239 22s
+19:38.062  render           | Saved: 'work/film_v3/frame_0107.jpg'
+frame 107/239 21s
+20:00.442  render           | Saved: 'work/film_v3/frame_0108.jpg'
+frame 108/239 22s
+20:22.356  render           | Saved: 'work/film_v3/frame_0109.jpg'
+frame 109/239 22s
+20:44.123  render           | Saved: 'work/film_v3/frame_0110.jpg'
+frame 110/239 22s
+21:07.288  render           | Saved: 'work/film_v3/frame_0111.jpg'
+frame 111/239 23s
+21:29.656  render           | Saved: 'work/film_v3/frame_0112.jpg'
+frame 112/239 22s
+21:52.339  render           | Saved: 'work/film_v3/frame_0113.jpg'
+frame 113/239 23s
+22:14.545  render           | Saved: 'work/film_v3/frame_0114.jpg'
+frame 114/239 22s
+22:36.888  render           | Saved: 'work/film_v3/frame_0115.jpg'
+frame 115/239 22s
+23:00.002  render           | Saved: 'work/film_v3/frame_0116.jpg'
+frame 116/239 23s
+23:21.763  render           | Saved: 'work/film_v3/frame_0117.jpg'
+frame 117/239 22s
+23:43.706  render           | Saved: 'work/film_v3/frame_0118.jpg'
+frame 118/239 22s
+24:05.830  render           | Saved: 'work/film_v3/frame_0119.jpg'
+frame 119/239 22s
+24:27.961  render           | Saved: 'work/film_v3/frame_0120.jpg'
+frame 120/239 22s
+24:49.826  render           | Saved: 'work/film_v3/frame_0121.jpg'
+frame 121/239 22s
+25:11.492  render           | Saved: 'work/film_v3/frame_0122.jpg'
+frame 122/239 22s
+25:32.961  render           | Saved: 'work/film_v3/frame_0123.jpg'
+frame 123/239 21s
+25:54.954  render           | Saved: 'work/film_v3/frame_0124.jpg'
+frame 124/239 22s
+26:17.261  render           | Saved: 'work/film_v3/frame_0125.jpg'
+frame 125/239 22s
+26:40.049  render           | Saved: 'work/film_v3/frame_0126.jpg'
+frame 126/239 23s
+27:02.888  render           | Saved: 'work/film_v3/frame_0127.jpg'
+frame 127/239 23s
+27:24.820  render           | Saved: 'work/film_v3/frame_0128.jpg'
+frame 128/239 22s
+27:47.020  render           | Saved: 'work/film_v3/frame_0129.jpg'
+frame 129/239 22s
+28:09.053  render           | Saved: 'work/film_v3/frame_0130.jpg'
+frame 130/239 22s
+28:32.519  render           | Saved: 'work/film_v3/frame_0131.jpg'
+frame 131/239 23s
+28:55.022  render           | Saved: 'work/film_v3/frame_0132.jpg'
+frame 132/239 23s
+29:17.945  render           | Saved: 'work/film_v3/frame_0133.jpg'
+frame 133/239 23s
+29:41.032  render           | Saved: 'work/film_v3/frame_0134.jpg'
+frame 134/239 23s
+30:04.108  render           | Saved: 'work/film_v3/frame_0135.jpg'
+frame 135/239 23s
+30:27.506  render           | Saved: 'work/film_v3/frame_0136.jpg'
+frame 136/239 23s
+30:51.338  render           | Saved: 'work/film_v3/frame_0137.jpg'
+frame 137/239 24s
+31:15.611  render           | Saved: 'work/film_v3/frame_0138.jpg'
+frame 138/239 24s
+31:39.623  render           | Saved: 'work/film_v3/frame_0139.jpg'
+frame 139/239 24s
+32:03.769  render           | Saved: 'work/film_v3/frame_0140.jpg'
+frame 140/239 24s
+32:27.545  render           | Saved: 'work/film_v3/frame_0141.jpg'
+frame 141/239 24s
+32:50.655  render           | Saved: 'work/film_v3/frame_0142.jpg'
+frame 142/239 23s
+33:14.333  render           | Saved: 'work/film_v3/frame_0143.jpg'
+frame 143/239 24s
+33:37.505  render           | Saved: 'work/film_v3/frame_0144.jpg'
+frame 144/239 23s
+34:00.990  render           | Saved: 'work/film_v3/frame_0145.jpg'
+frame 145/239 23s
+34:24.080  render           | Saved: 'work/film_v3/frame_0146.jpg'
+frame 146/239 23s
+34:47.937  render           | Saved: 'work/film_v3/frame_0147.jpg'
+frame 147/239 24s
+35:11.696  render           | Saved: 'work/film_v3/frame_0148.jpg'
+frame 148/239 24s
+35:34.665  render           | Saved: 'work/film_v3/frame_0149.jpg'
+frame 149/239 23s
+35:57.906  render           | Saved: 'work/film_v3/frame_0150.jpg'
+frame 150/239 23s
+36:21.098  render           | Saved: 'work/film_v3/frame_0151.jpg'
+frame 151/239 23s
+36:44.972  render           | Saved: 'work/film_v3/frame_0152.jpg'
+frame 152/239 24s
+37:08.778  render           | Saved: 'work/film_v3/frame_0153.jpg'
+frame 153/239 24s
+37:32.189  render           | Saved: 'work/film_v3/frame_0154.jpg'
+frame 154/239 23s
+37:55.909  render           | Saved: 'work/film_v3/frame_0155.jpg'
+frame 155/239 24s
+38:18.646  render           | Saved: 'work/film_v3/frame_0156.jpg'
+frame 156/239 23s
+38:42.210  render           | Saved: 'work/film_v3/frame_0157.jpg'
+frame 157/239 24s
+39:05.759  render           | Saved: 'work/film_v3/frame_0158.jpg'
+frame 158/239 24s
+39:29.056  render           | Saved: 'work/film_v3/frame_0159.jpg'
+frame 159/239 23s
+39:52.120  render           | Saved: 'work/film_v3/frame_0160.jpg'
+frame 160/239 23s
+40:15.632  render           | Saved: 'work/film_v3/frame_0161.jpg'
+frame 161/239 24s
+40:39.139  render           | Saved: 'work/film_v3/frame_0162.jpg'
+frame 162/239 24s
+41:02.505  render           | Saved: 'work/film_v3/frame_0163.jpg'
+frame 163/239 23s
+41:26.580  render           | Saved: 'work/film_v3/frame_0164.jpg'
+frame 164/239 24s
+41:50.603  render           | Saved: 'work/film_v3/frame_0165.jpg'
+frame 165/239 24s
+42:14.742  render           | Saved: 'work/film_v3/frame_0166.jpg'
+frame 166/239 24s
+42:38.567  render           | Saved: 'work/film_v3/frame_0167.jpg'
+frame 167/239 24s
+43:02.849  render           | Saved: 'work/film_v3/frame_0168.jpg'
+frame 168/239 24s
+43:26.965  render           | Saved: 'work/film_v3/frame_0169.jpg'
+frame 169/239 24s
+43:52.058  render           | Saved: 'work/film_v3/frame_0170.jpg'
+frame 170/239 25s
+44:15.793  render           | Saved: 'work/film_v3/frame_0171.jpg'
+frame 171/239 24s
+44:40.054  render           | Saved: 'work/film_v3/frame_0172.jpg'
+frame 172/239 24s
+45:03.572  render           | Saved: 'work/film_v3/frame_0173.jpg'
+frame 173/239 24s
+45:27.241  render           | Saved: 'work/film_v3/frame_0174.jpg'
+frame 174/239 24s
+45:50.013  render           | Saved: 'work/film_v3/frame_0175.jpg'
+frame 175/239 23s
+46:13.481  render           | Saved: 'work/film_v3/frame_0176.jpg'
+frame 176/239 23s
+46:37.488  render           | Saved: 'work/film_v3/frame_0177.jpg'
+frame 177/239 24s
+47:01.219  render           | Saved: 'work/film_v3/frame_0178.jpg'
+frame 178/239 24s
+47:24.813  render           | Saved: 'work/film_v3/frame_0179.jpg'
+frame 179/239 24s
+47:48.201  render           | Saved: 'work/film_v3/frame_0180.jpg'
+frame 180/239 23s
+48:11.874  render           | Saved: 'work/film_v3/frame_0181.jpg'
+frame 181/239 24s
+48:35.234  render           | Saved: 'work/film_v3/frame_0182.jpg'
+frame 182/239 23s
+48:59.884  render           | Saved: 'work/film_v3/frame_0183.jpg'
+frame 183/239 25s
+49:23.832  render           | Saved: 'work/film_v3/frame_0184.jpg'
+frame 184/239 24s
+49:48.182  render           | Saved: 'work/film_v3/frame_0185.jpg'
+frame 185/239 24s
+50:11.978  render           | Saved: 'work/film_v3/frame_0186.jpg'
+frame 186/239 24s
+50:35.768  render           | Saved: 'work/film_v3/frame_0187.jpg'
+frame 187/239 24s
+50:59.472  render           | Saved: 'work/film_v3/frame_0188.jpg'
+frame 188/239 24s
+51:23.682  render           | Saved: 'work/film_v3/frame_0189.jpg'
+frame 189/239 24s
+51:47.917  render           | Saved: 'work/film_v3/frame_0190.jpg'
+frame 190/239 24s
+52:11.971  render           | Saved: 'work/film_v3/frame_0191.jpg'
+frame 191/239 24s
+52:35.095  render           | Saved: 'work/film_v3/frame_0192.jpg'
+frame 192/239 23s
+52:58.317  render           | Saved: 'work/film_v3/frame_0193.jpg'
+frame 193/239 23s
+53:21.497  render           | Saved: 'work/film_v3/frame_0194.jpg'
+frame 194/239 23s
+53:44.672  render           | Saved: 'work/film_v3/frame_0195.jpg'
+frame 195/239 23s
+54:07.469  render           | Saved: 'work/film_v3/frame_0196.jpg'
+frame 196/239 23s
+54:30.937  render           | Saved: 'work/film_v3/frame_0197.jpg'
+frame 197/239 23s
+54:54.607  render           | Saved: 'work/film_v3/frame_0198.jpg'
+frame 198/239 24s
+55:17.904  render           | Saved: 'work/film_v3/frame_0199.jpg'
+frame 199/239 23s
+55:41.052  render           | Saved: 'work/film_v3/frame_0200.jpg'
+frame 200/239 23s
+56:05.392  render           | Saved: 'work/film_v3/frame_0201.jpg'
+frame 201/239 24s
+56:29.616  render           | Saved: 'work/film_v3/frame_0202.jpg'
+frame 202/239 24s
+56:53.270  render           | Saved: 'work/film_v3/frame_0203.jpg'
+frame 203/239 24s
+57:16.886  render           | Saved: 'work/film_v3/frame_0204.jpg'
+frame 204/239 24s
+57:40.835  render           | Saved: 'work/film_v3/frame_0205.jpg'
+frame 205/239 24s
+58:04.459  render           | Saved: 'work/film_v3/frame_0206.jpg'
+frame 206/239 24s
+58:28.979  render           | Saved: 'work/film_v3/frame_0207.jpg'
+frame 207/239 25s
+58:51.690  render           | Saved: 'work/film_v3/frame_0208.jpg'
+frame 208/239 23s
+59:15.305  render           | Saved: 'work/film_v3/frame_0209.jpg'
+frame 209/239 24s
+59:38.828  render           | Saved: 'work/film_v3/frame_0210.jpg'
+frame 210/239 24s
+01:00:02.716  render           | Saved: 'work/film_v3/frame_0211.jpg'
+frame 211/239 24s
+01:00:26.962  render           | Saved: 'work/film_v3/frame_0212.jpg'
+frame 212/239 24s
+01:00:50.981  render           | Saved: 'work/film_v3/frame_0213.jpg'
+frame 213/239 24s
+01:01:15.261  render           | Saved: 'work/film_v3/frame_0214.jpg'
+frame 214/239 24s
+01:01:39.871  render           | Saved: 'work/film_v3/frame_0215.jpg'
+frame 215/239 25s
+01:02:04.184  render           | Saved: 'work/film_v3/frame_0216.jpg'
+frame 216/239 24s
+01:02:27.815  render           | Saved: 'work/film_v3/frame_0217.jpg'
+frame 217/239 24s
+01:02:51.761  render           | Saved: 'work/film_v3/frame_0218.jpg'
+frame 218/239 24s
+01:03:15.514  render           | Saved: 'work/film_v3/frame_0219.jpg'
+frame 219/239 24s
+01:03:39.461  render           | Saved: 'work/film_v3/frame_0220.jpg'
+frame 220/239 24s
+01:04:03.639  render           | Saved: 'work/film_v3/frame_0221.jpg'
+frame 221/239 24s
+01:04:28.254  render           | Saved: 'work/film_v3/frame_0222.jpg'
+frame 222/239 25s
+01:04:53.596  render           | Saved: 'work/film_v3/frame_0223.jpg'
+frame 223/239 25s
+01:05:17.513  render           | Saved: 'work/film_v3/frame_0224.jpg'
+frame 224/239 24s
+01:05:42.976  render           | Saved: 'work/film_v3/frame_0225.jpg'
+frame 225/239 25s
+01:06:07.910  render           | Saved: 'work/film_v3/frame_0226.jpg'
+frame 226/239 25s
+01:06:32.506  render           | Saved: 'work/film_v3/frame_0227.jpg'
+frame 227/239 25s
+01:06:57.060  render           | Saved: 'work/film_v3/frame_0228.jpg'
+frame 228/239 25s
+01:07:22.012  render           | Saved: 'work/film_v3/frame_0229.jpg'
+frame 229/239 25s
+01:07:47.232  render           | Saved: 'work/film_v3/frame_0230.jpg'
+frame 230/239 25s
+01:08:11.770  render           | Saved: 'work/film_v3/frame_0231.jpg'
+frame 231/239 25s
+01:08:36.363  render           | Saved: 'work/film_v3/frame_0232.jpg'
+frame 232/239 25s
+01:09:00.987  render           | Saved: 'work/film_v3/frame_0233.jpg'
+frame 233/239 25s
+01:09:25.247  render           | Saved: 'work/film_v3/frame_0234.jpg'
+frame 234/239 24s
+01:09:49.383  render           | Saved: 'work/film_v3/frame_0235.jpg'
+frame 235/239 24s
+01:10:13.613  render           | Saved: 'work/film_v3/frame_0236.jpg'
+frame 236/239 24s
+01:10:38.385  render           | Saved: 'work/film_v3/frame_0237.jpg'
+frame 237/239 25s
+01:11:02.750  render           | Saved: 'work/film_v3/frame_0238.jpg'
+frame 238/239 24s
+01:11:26.790  render           | Saved: 'work/film_v3/frame_0239.jpg'
+frame 239/239 24s
+FRAMES_DONE 187 4262s
+FILM_DONE
+Z3elementi A: frame 96, dist 5.83 m, collo 0.46x0.34x0.28
+00:21.360  cycles           | WARNING CUEW initialization failed: Error opening the library
