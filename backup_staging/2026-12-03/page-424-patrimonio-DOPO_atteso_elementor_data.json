@@ -1,0 +1,740 @@
+[
+ {
+  "id": "1dfbafdd",
+  "elType": "container",
+  "settings": {
+   "_element_id": "sec-patrimonio-hero",
+   "background_background": "video",
+   "background_color": "#0C2434",
+   "boxed_width": {
+    "size": 1280,
+    "unit": "px"
+   },
+   "flex_align_items": "flex-start",
+   "flex_direction": "row",
+   "flex_direction_mobile": "column",
+   "flex_direction_tablet": "column",
+   "flex_gap": {
+    "column": "56",
+    "row": "56",
+    "size": 56,
+    "unit": "px",
+    "isLinked": true
+   },
+   "min_height": {
+    "size": 50,
+    "unit": "vh"
+   },
+   "padding": {
+    "top": "160",
+    "right": "48",
+    "bottom": "96",
+    "left": "48",
+    "unit": "px",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "top": "110",
+    "right": "20",
+    "bottom": "64",
+    "left": "20",
+    "unit": "px",
+    "isLinked": false
+   },
+   "padding_tablet": {
+    "top": "140",
+    "right": "32",
+    "bottom": "80",
+    "left": "32",
+    "unit": "px",
+    "isLinked": false
+   },
+   "background_video_link": "https://leantech.propagandaadv.com/wp-content/uploads/2026/10/lt-sistema-nastro-maglia-dall-alto-loop.mp4",
+   "background_video_fallback": {
+    "url": "https://leantech.propagandaadv.com/wp-content/uploads/2026/10/lt-sistema-nastro-maglia-dall-alto-loop-poster.webp"
+   }
+  },
+  "elements": [
+   {
+    "id": "d7081b99",
+    "elType": "container",
+    "settings": {
+     "animation": "fadeInUp",
+     "animation_delay": 0,
+     "animation_duration": "fast",
+     "content_width": "full",
+     "flex_align_items": "flex-start",
+     "flex_direction": "column",
+     "flex_gap": {
+      "column": "22",
+      "row": "22",
+      "size": 22,
+      "unit": "px",
+      "isLinked": true
+     },
+     "width": {
+      "size": 50,
+      "unit": "%"
+     },
+     "width_mobile": {
+      "size": 100,
+      "unit": "%"
+     },
+     "width_tablet": {
+      "size": 100,
+      "unit": "%"
+     }
+    },
+    "elements": [
+     {
+      "id": "69d99cea",
+      "elType": "widget",
+      "widgetType": "heading",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "header_size": "p",
+       "title": "PATRIMONIO TECNICO",
+       "title_color": "#5FB8E8",
+       "typography_font_size": {
+        "size": 14,
+        "unit": "px"
+       },
+       "typography_font_size_mobile": {
+        "size": 12,
+        "unit": "px"
+       },
+       "typography_font_weight": "600",
+       "typography_letter_spacing": {
+        "size": 2.5,
+        "unit": "px"
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "1b0565d2",
+      "elType": "widget",
+      "widgetType": "heading",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "header_size": "h1",
+       "title": "Innovazione brevettata",
+       "title_color": "#FFFFFF",
+       "typography_font_size": {
+        "size": 54,
+        "unit": "px"
+       },
+       "typography_font_size_mobile": {
+        "size": 30,
+        "unit": "px"
+       },
+       "typography_font_weight": "700",
+       "typography_line_height": {
+        "size": 1.2,
+        "unit": "em"
+       },
+       "typography_font_size_tablet": {
+        "size": 42,
+        "unit": "px"
+       },
+       "typography_letter_spacing": {
+        "size": -0.5,
+        "unit": "px"
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "66207350",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "editor": "<p>Leantech ha depositato due brevetti: uno per l’intralogistica e uno per il clean design.</p>",
+       "text_color": "#C7D5DE",
+       "typography_font_size": {
+        "size": 19,
+        "unit": "px"
+       },
+       "typography_line_height": {
+        "size": 1.6,
+        "unit": "em"
+       }
+      },
+      "elements": []
+     }
+    ],
+    "isInner": true
+   }
+  ],
+  "isInner": false
+ },
+ {
+  "id": "a1b2c3d1",
+  "elType": "container",
+  "settings": {
+   "_element_id": "pt-intro",
+   "background_background": "classic",
+   "background_color": "#F8F9FA",
+   "boxed_width": {
+    "size": 1280,
+    "unit": "px"
+   },
+   "flex_direction": "column",
+   "padding": {
+    "top": "72",
+    "right": "48",
+    "bottom": "72",
+    "left": "48",
+    "unit": "px",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "top": "48",
+    "right": "20",
+    "bottom": "48",
+    "left": "20",
+    "unit": "px",
+    "isLinked": false
+   }
+  },
+  "elements": [
+   {
+    "id": "a1b2c3d2",
+    "elType": "widget",
+    "widgetType": "text-editor",
+    "settings": {
+     "typography_font_family": "Roboto",
+     "typography_typography": "custom",
+     "editor": "<p>Dopo aver progettato e prodotto oltre 3500 soluzioni di trasporto nelle varie tipologie a rulli motorizzati 24 V, a rete modulare, in tela, magnetici ecc., LEANTECH ha sviluppato alcune soluzioni proprietarie che tendono ad evolvere le prestazioni in ambito intralogistica e negli ambienti clean design.</p>",
+     "text_color": "#4A5560",
+     "typography_font_size": {
+      "size": 22,
+      "unit": "px"
+     },
+     "typography_font_size_mobile": {
+      "size": 18,
+      "unit": "px"
+     },
+     "typography_line_height": {
+      "size": 1.6,
+      "unit": "em"
+     },
+     "width": {
+      "size": 92,
+      "unit": "%"
+     },
+     "width_mobile": {
+      "size": 100,
+      "unit": "%"
+     }
+    },
+    "elements": []
+   }
+  ],
+  "isInner": false
+ },
+ {
+  "id": "ecd2e3b5",
+  "elType": "container",
+  "settings": {
+   "_element_id": "rat-30",
+   "background_background": "classic",
+   "background_color": "#FFFFFF",
+   "boxed_width": {
+    "size": 1280,
+    "unit": "px"
+   },
+   "flex_direction": "column",
+   "flex_direction_mobile": "column",
+   "flex_gap": {
+    "column": "48",
+    "row": "48",
+    "size": 48,
+    "unit": "px",
+    "isLinked": true
+   },
+   "padding": {
+    "top": "112",
+    "right": "48",
+    "bottom": "112",
+    "left": "48",
+    "unit": "px",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "top": "64",
+    "right": "20",
+    "bottom": "56",
+    "left": "20",
+    "unit": "px",
+    "isLinked": false
+   }
+  },
+  "elements": [
+   {
+    "id": "74bfaaf1",
+    "elType": "container",
+    "settings": {
+     "animation": "fadeInUp",
+     "animation_delay": 0,
+     "animation_duration": "fast",
+     "content_width": "full",
+     "flex_direction": "column",
+     "flex_gap": {
+      "column": "16",
+      "row": "16",
+      "size": 16,
+      "unit": "px",
+      "isLinked": true
+     }
+    },
+    "elements": [
+     {
+      "id": "4fba2888",
+      "elType": "widget",
+      "widgetType": "heading",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "header_size": "p",
+       "title": "INTRALOGISTICA",
+       "title_color": "#1D8AC9",
+       "typography_font_size": {
+        "size": 14,
+        "unit": "px"
+       },
+       "typography_font_size_mobile": {
+        "size": 12,
+        "unit": "px"
+       },
+       "typography_font_weight": "600",
+       "typography_letter_spacing": {
+        "size": 2.5,
+        "unit": "px"
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "93c26998",
+      "elType": "widget",
+      "widgetType": "heading",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "header_size": "h2",
+       "title": "LAYOUT FUNZIONALE PER GESTIONE COLLI ETEROGENEI DA 5000 CPH",
+       "title_color": "#1E1E1E",
+       "typography_font_size": {
+        "size": 38,
+        "unit": "px"
+       },
+       "typography_font_size_mobile": {
+        "size": 26,
+        "unit": "px"
+       },
+       "typography_font_weight": "700",
+       "typography_line_height": {
+        "size": 1.2,
+        "unit": "em"
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "1b501d7f",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "editor": "<p>La proposta che presentiamo si basa sulla presenza di un nostro trasferitore angolare denominato RAT 30° sviluppato per l’intralogistica per il quale abbiamo depositato un apposito brevetto a tutela della funzionalità.</p>",
+       "text_color": "#4A5560",
+       "typography_font_size": {
+        "size": 19,
+        "unit": "px"
+       },
+       "typography_line_height": {
+        "size": 1.6,
+        "unit": "em"
+       },
+       "width": {
+        "size": 92,
+        "unit": "%"
+       },
+       "width_mobile": {
+        "size": 100,
+        "unit": "%"
+       }
+      },
+      "elements": []
+     }
+    ],
+    "isInner": true
+   },
+   {
+    "id": "a1b2c3d3",
+    "elType": "container",
+    "settings": {
+     "_element_id": "rat-media-slot",
+     "content_width": "full",
+     "flex_direction": "column",
+     "flex_gap": {
+      "column": "0",
+      "row": "0",
+      "size": 0,
+      "unit": "px",
+      "isLinked": true
+     }
+    },
+    "elements": [
+     {
+      "id": "a1b2c3d4",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "settings": {
+       "editor": "<p>[FILMATO RAT 30° DA FORNIRE — layout con i tre elementi collegati]</p>",
+       "align": "center",
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "typography_font_size": {
+        "size": 18,
+        "unit": "px"
+       },
+       "typography_font_weight": "600",
+       "text_color": "#0C2434",
+       "_border_border": "dashed",
+       "_border_width": {
+        "top": "2",
+        "right": "2",
+        "bottom": "2",
+        "left": "2",
+        "unit": "px",
+        "isLinked": true
+       },
+       "_border_color": "#6E8494",
+       "_border_radius": {
+        "top": "12",
+        "right": "12",
+        "bottom": "12",
+        "left": "12",
+        "unit": "px",
+        "isLinked": true
+       },
+       "_padding": {
+        "top": "140",
+        "right": "24",
+        "bottom": "140",
+        "left": "24",
+        "unit": "px",
+        "isLinked": false
+       },
+       "_padding_mobile": {
+        "top": "72",
+        "right": "16",
+        "bottom": "72",
+        "left": "16",
+        "unit": "px",
+        "isLinked": false
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "a1b2c3d5",
+      "elType": "widget",
+      "widgetType": "video",
+      "settings": {
+       "video_type": "hosted",
+       "hosted_url": {
+        "url": "",
+        "id": ""
+       },
+       "autoplay": "yes",
+       "loop": "yes",
+       "mute": "yes",
+       "play_on_mobile": "yes",
+       "controls": "yes",
+       "aspect_ratio": "169"
+      },
+      "elements": []
+     }
+    ],
+    "isInner": true
+   }
+  ],
+  "isInner": false
+ },
+ {
+  "id": "5280be50",
+  "elType": "container",
+  "settings": {
+   "_element_id": "serie-cd",
+   "background_background": "classic",
+   "background_color": "#F8F9FA",
+   "boxed_width": {
+    "size": 1280,
+    "unit": "px"
+   },
+   "flex_direction": "column",
+   "flex_direction_mobile": "column",
+   "flex_gap": {
+    "column": "48",
+    "row": "48",
+    "size": 48,
+    "unit": "px",
+    "isLinked": true
+   },
+   "padding": {
+    "top": "112",
+    "right": "48",
+    "bottom": "112",
+    "left": "48",
+    "unit": "px",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "top": "64",
+    "right": "20",
+    "bottom": "56",
+    "left": "20",
+    "unit": "px",
+    "isLinked": false
+   }
+  },
+  "elements": [
+   {
+    "id": "f8a28b5e",
+    "elType": "container",
+    "settings": {
+     "animation": "fadeInUp",
+     "animation_delay": 0,
+     "animation_duration": "fast",
+     "content_width": "full",
+     "flex_direction": "column",
+     "flex_gap": {
+      "column": "16",
+      "row": "16",
+      "size": 16,
+      "unit": "px",
+      "isLinked": true
+     }
+    },
+    "elements": [
+     {
+      "id": "b786a656",
+      "elType": "widget",
+      "widgetType": "heading",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "header_size": "p",
+       "title": "CLEAN DESIGN",
+       "title_color": "#1D8AC9",
+       "typography_font_size": {
+        "size": 14,
+        "unit": "px"
+       },
+       "typography_font_size_mobile": {
+        "size": 12,
+        "unit": "px"
+       },
+       "typography_font_weight": "600",
+       "typography_letter_spacing": {
+        "size": 2.5,
+        "unit": "px"
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "1764e35b",
+      "elType": "widget",
+      "widgetType": "heading",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "header_size": "h2",
+       "title": "Serie CD – Clean Design",
+       "title_color": "#1E1E1E",
+       "typography_font_size": {
+        "size": 38,
+        "unit": "px"
+       },
+       "typography_font_size_mobile": {
+        "size": 26,
+        "unit": "px"
+       },
+       "typography_font_weight": "700",
+       "typography_line_height": {
+        "size": 1.2,
+        "unit": "em"
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "81be0cd5",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "settings": {
+       "typography_font_family": "Roboto",
+       "typography_typography": "custom",
+       "editor": "<p>Presentiamo la nuova serie di trasporti identificabili dalla sigla CD che offrono condizioni di alta pulibilità; uniamo efficienza alla qualità estetica e funzionale, pur mantenendo un’ottima competitività. I profili delle fiancate sono utilizzati nella realizzazione di nastri trasportatori con piano di scorrimento in tela oppure rete modulare, ed anche in questo caso è stato depositato un apposito brevetto a tutela della tipologia di profilo.</p>",
+       "text_color": "#4A5560",
+       "typography_font_size": {
+        "size": 19,
+        "unit": "px"
+       },
+       "typography_line_height": {
+        "size": 1.6,
+        "unit": "em"
+       },
+       "width": {
+        "size": 92,
+        "unit": "%"
+       },
+       "width_mobile": {
+        "size": 100,
+        "unit": "%"
+       }
+      },
+      "elements": []
+     }
+    ],
+    "isInner": true
+   },
+   {
+    "id": "f7397618",
+    "elType": "widget",
+    "widgetType": "html",
+    "settings": {
+     "html": "<style>#pt-cd{--pt-ink:#0C2434;--pt-line:#6E8494;font-family:var(--e-global-typography-text-font-family,Roboto),Roboto,sans-serif;width:100%}#pt-cd *{box-sizing:border-box}#pt-cd ul{list-style:none;margin:0;padding:0}.pt-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.pt-g li{margin:0}.pt-g .pt-w{grid-column:1/-1}.pt-g figure{margin:0}.pt-g .pt-ph2{aspect-ratio:16/9;border:2px dashed var(--pt-line);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:16px;font-weight:600;color:var(--pt-ink)}.pt-g .pt-w .pt-ph2{aspect-ratio:21/9}.pt-g figcaption{padding-top:10px;font-size:14px;color:#4A5560}@media (max-width:767px){.pt-g{grid-template-columns:1fr}}</style><div id=\"pt-cd\"><ul class=\"pt-g\"><li class=\"pt-w\"><figure><div class=\"pt-ph2\" role=\"img\" aria-label=\"Segnaposto: VIDEO 360° SERIE CD – IN PRODUZIONE\">[VIDEO 360° SERIE CD – IN PRODUZIONE]</div><figcaption>Rotazione 360° dell’assieme, poi zoom sul dettaglio</figcaption></figure></li><li><figure><div class=\"pt-ph2\" role=\"img\" aria-label=\"Segnaposto: RENDER SERIE CD – 34alta (PROVVISORIO)\">[RENDER SERIE CD – 34alta (PROVVISORIO)]</div><figcaption>Assieme, vista 3/4 alta</figcaption></figure></li><li><figure><div class=\"pt-ph2\" role=\"img\" aria-label=\"Segnaposto: RENDER SERIE CD – 34hero (PROVVISORIO)\">[RENDER SERIE CD – 34hero (PROVVISORIO)]</div><figcaption>Assieme, vista hero</figcaption></figure></li><li><figure><div class=\"pt-ph2\" role=\"img\" aria-label=\"Segnaposto: RENDER SERIE CD – giunzione3 (PROVVISORIO)\">[RENDER SERIE CD – giunzione3 (PROVVISORIO)]</div><figcaption>Dettaglio della giunzione</figcaption></figure></li></ul></div>"
+    },
+    "elements": []
+   }
+  ],
+  "isInner": false
+ },
+ {
+  "id": "5be32203",
+  "elType": "container",
+  "settings": {
+   "_element_id": "sec-cta-brevetti",
+   "background_background": "classic",
+   "background_color": "#0C2434",
+   "boxed_width": {
+    "size": 1280,
+    "unit": "px"
+   },
+   "flex_align_items": "center",
+   "flex_direction": "column",
+   "flex_direction_mobile": "column",
+   "flex_gap": {
+    "column": "24",
+    "row": "24",
+    "size": 24,
+    "unit": "px",
+    "isLinked": true
+   },
+   "padding": {
+    "top": "96",
+    "right": "48",
+    "bottom": "96",
+    "left": "48",
+    "unit": "px",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "top": "56",
+    "right": "20",
+    "bottom": "56",
+    "left": "20",
+    "unit": "px",
+    "isLinked": false
+   }
+  },
+  "elements": [
+   {
+    "id": "dc518968",
+    "elType": "widget",
+    "widgetType": "button",
+    "settings": {
+     "background_color": "#1D8AC9",
+     "border_radius": {
+      "bottom": "8",
+      "isLinked": true,
+      "left": "8",
+      "right": "8",
+      "top": "8",
+      "unit": "px"
+     },
+     "button_text_color": "#ffffff",
+     "link": {
+      "is_external": false,
+      "nofollow": false,
+      "url": "https://leantech.propagandaadv.com/contattaci/"
+     },
+     "text": "PARLIAMO DEL PROGETTO",
+     "text_padding": {
+      "top": "17",
+      "right": "34",
+      "bottom": "17",
+      "left": "34",
+      "unit": "px",
+      "isLinked": false
+     },
+     "text_padding_mobile": {
+      "top": "16",
+      "right": "22",
+      "bottom": "16",
+      "left": "22",
+      "unit": "px",
+      "isLinked": false
+     },
+     "typography_font_family": "Roboto",
+     "typography_font_size": {
+      "size": 15,
+      "unit": "px"
+     },
+     "typography_font_weight": "600",
+     "typography_typography": "custom",
+     "align": "center"
+    },
+    "elements": []
+   }
+  ],
+  "isInner": false
+ },
+ {
+  "id": "6a4ba448",
+  "elType": "container",
+  "settings": {
+   "padding": {
+    "top": "0",
+    "right": "0",
+    "bottom": "0",
+    "left": "0",
+    "unit": "px",
+    "isLinked": true
+   },
+   "content_width": "full"
+  },
+  "elements": [
+   {
+    "id": "0917ef33",
+    "elType": "widget",
+    "widgetType": "html",
+    "settings": {
+     "html": "<style>\n.lt-vc{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(12,36,52,.72);cursor:pointer;z-index:6;padding:0;display:flex;align-items:center;justify-content:center}\n.lt-vc::before{content:\"\";display:block;width:12px;height:14px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}\n.lt-vc.is-paused::before{width:0;height:0;border-left:13px solid #fff;border-right:0;border-top:8px solid transparent;border-bottom:8px solid transparent}\n.lt-vc:focus-visible{outline:3px solid #5FB8E8;outline-offset:2px}\n@media (prefers-reduced-motion:reduce){.elementor-background-video-container{display:none!important}}\n\n[data-elementor-type=\"wp-page\"]>.e-parent:first-child:has(>.e-con-inner>.elementor-background-video-container)>.e-con-inner>.elementor-background-video-container+.e-con{position:relative;isolation:isolate}\n[data-elementor-type=\"wp-page\"]>.e-parent:first-child:has(>.e-con-inner>.elementor-background-video-container)>.e-con-inner>.elementor-background-video-container+.e-con::after{content:\"\";position:absolute;inset:-28px -32px;background:rgba(12,36,52,.68);border-radius:14px;z-index:-1;pointer-events:none}\n@media (max-width:767px){[data-elementor-type=\"wp-page\"]>.e-parent:first-child:has(>.e-con-inner>.elementor-background-video-container)>.e-con-inner>.elementor-background-video-container+.e-con::after{inset:-16px -14px}}\n</style>\n<script>\n(function(){if(window.__ltVC){return;}window.__ltVC=1;\nvar reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;\nvar SEL='video.elementor-background-video-hosted,.elementor-widget-video video[autoplay]';\nfunction host(v){return v.closest('.elementor-background-video-container')?(v.closest('.e-con')||v.closest('.elementor-section')):(v.closest('.elementor-widget-video')||v.parentElement);}\nfunction defer(v,h){if(v.__ltD||v.__ltS){return;}var r=h.getBoundingClientRect();if(r.top<window.innerHeight*1.25){return;}var s=v.getAttribute('src');if(!s){return;}v.__ltS=s;v.__ltD=1;v.pause();v.removeAttribute('src');v.preload='none';v.load();}\nfunction wake(v){if(!v.__ltD){return;}v.__ltD=0;v.preload='metadata';v.setAttribute('src',v.__ltS);}\nfunction play(v){wake(v);var p=v.play();if(p&&p.catch){p.catch(function(){});}}\nfunction add(v){if(v.__ltA){return;}var h=host(v);if(!h||h.querySelector('.lt-vc')){return;}v.__ltA=1;\nvar b=document.createElement('button');b.type='button';b.className='lt-vc';\nfunction set(p){b.classList.toggle('is-paused',p);b.setAttribute('aria-pressed',p?'true':'false');b.setAttribute('aria-label',p?'Riproduci il video':'Metti in pausa il video');}\nset(false);\nb.addEventListener('click',function(){if(v.paused){play(v);set(false);}else{v.pause();set(true);}});\nif(getComputedStyle(h).position==='static'){h.style.position='relative';}\nh.appendChild(b);\nif(reduce){v.pause();v.removeAttribute('autoplay');set(true);}\ndefer(v,h);\nif('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){if(b.classList.contains('is-paused')){return;}if(e.isIntersecting){play(v);}else{v.pause();}});},{rootMargin:'300px 0px'}).observe(h);}\n}\nfunction init(){document.querySelectorAll(SEL).forEach(add);}\nif(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1){return;}if(n.matches&&n.matches(SEL)){add(n);}else if(n.querySelectorAll){n.querySelectorAll(SEL).forEach(add);}});});}).observe(document.documentElement,{childList:true,subtree:true});}\nif(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}\nwindow.addEventListener('load',init);setTimeout(init,1500);setTimeout(init,4000);\n})();\n</script>"
+    },
+    "elements": []
+   }
+  ],
+  "isInner": false
+ }
+]
