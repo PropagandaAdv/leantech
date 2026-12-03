@@ -28,7 +28,7 @@ T = {
  "13b": "Rilancio assegnazione materiali a commessa",
  "13c": "Controllo fisico a magazzino",
  "14": "Ulteriori rettifiche/modifiche alla commessa",
- "15": "Completamento commessa",
+ "15": "Completamento commessa / Collaudo / Spedizione",
  "16": "Scarico da commessa e carico a magazzino centrale degli articoli non utilizzati (solo se riutilizzabili per altre commesse)",
 }
 ARW = ('<span class="lf-arr" aria-hidden="true"><svg viewBox="0 0 28 16" focusable="false"><path d="M1 8h22M17 2l7 6-7 6" '
