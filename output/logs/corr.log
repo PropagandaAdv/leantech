@@ -486,3 +486,5 @@ FRAMES_DONE 187 4262s
 FILM_DONE
 Z3elementi A: frame 96, dist 5.83 m, collo 0.46x0.34x0.28
 00:21.360  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:38.563  render           | Saved: 'work/ratv3_Z3elementi_A/frame_0000.jpg'
+frame 0/95 17s
