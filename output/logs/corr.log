@@ -1,0 +1,10 @@
+frame totali 240 (10.0s a 24 fps)
+00:24.746  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:40.509  render           | Saved: 'work/film_v3/frame_0000.jpg'
+frame 0/239 16s
+00:56.628  render           | Saved: 'work/film_v3/frame_0001.jpg'
+frame 1/239 16s
+01:12.776  render           | Saved: 'work/film_v3/frame_0002.jpg'
+frame 2/239 16s
+01:28.700  render           | Saved: 'work/film_v3/frame_0003.jpg'
+frame 3/239 16s
