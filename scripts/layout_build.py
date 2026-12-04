@@ -5,7 +5,7 @@ os.environ.setdefault("PROFILE", "v2"); os.environ.setdefault("FRENO_VARIANT", "
 from scene import *
 from render_all import fit_dist
 
-Z_TOP = 0.75; W_MAIN = 1.10; W_BR = 0.90; E = W_MAIN / 2      # quota piano nastro, larghezze (m)
+Z_TOP = 0.75; W_MAIN = 1.174; W_BR = 0.90; E = W_MAIN / 2      # quota piano nastro, larghezze (m)
 def path(segs, p0=(0, 0), h0=0.0, step=0.06):
     """segs: ('l',L) | ('a',gradi(+sinistra),R). Ritorna polilinea Nx3 (x,y,heading rad)."""
     x, y, h = p0[0], p0[1], math.radians(h0); pts = [(x, y, h)]
@@ -30,7 +30,7 @@ def sweep(m, P, a, b, z0, z1, sk0=None, sk1=None):
     n = len(P); nx, ny = -np.sin(P[:, 2]), np.cos(P[:, 2]); V = []
     def pt(i, off, sk):
         x, y = P[i, 0] + nx[i] * off, P[i, 1] + ny[i] * off
-        if sk is not None and (y - sk) * math.sin(P[i, 2]) * (1 if i < n // 2 else -1) < 0 and abs(math.sin(P[i, 2])) > 0.2: t = (sk - y) / math.sin(P[i, 2]); x += math.cos(P[i, 2]) * t; y = sk
+        if sk is not None and abs(math.sin(P[i, 2])) > 0.2 and (i in (0, n - 1) or (y - sk) * math.sin(P[i, 2]) * (1 if i < n // 2 else -1) < 0): t = (sk - y) / math.sin(P[i, 2]); x += math.cos(P[i, 2]) * t; y = sk
         return x, y
     for off, z in ((a, z1), (b, z1), (b, z0), (a, z0)): V += [pt(i, off, sk0 if i < n // 2 else sk1) + (z,) for i in range(n)]
     F = []
@@ -67,11 +67,23 @@ def parcels(G, P, width, kind="carton", gap=(1.0, 2.6), belt_z=Z_TOP):
         if os.environ.get('EXCL') and 35.5 < cx < 41.8 and -1.0 < cy < 3.4: pos += 0.5; continue     # zona del collo animato: libera
         rbox(G[key], cx, cy, belt_z, sx, sy, sz, h); pos += max(sx, sy) + float(RNG.uniform(*gap))
 
-def conveyor(G, P, width, belt="belt", legs_every=2.0, belt_z=Z_TOP, kind=None, sk0=None, sk1=None):
+def cut_runs(P, cuts):
+    """Tratti di percorso fuori dalle aperture (sponde interrotte dove si innesta un nastro laterale)."""
+    keep = np.ones(len(P), bool)
+    for a, b in cuts or []: keep &= ~((P[:, 0] > a) & (P[:, 0] < b))
+    runs, cur = [], []
+    for i in range(len(P)):
+        if keep[i]: cur.append(i)
+        elif cur: runs.append(P[cur]); cur = []
+    if cur: runs.append(P[cur])
+    return [r for r in runs if len(r) > 1]
+def conveyor(G, P, width, belt="belt", legs_every=2.0, belt_z=Z_TOP, kind=None, sk0=None, sk1=None, wall_cut=None, walls=True):
     """Nastro: piano + 2 fiancate alluminio + corpo/gambe inox lungo il percorso P."""
     K = dict(sk0=sk0, sk1=sk1)
     sweep(G[belt], P, -width / 2 + 0.02, width / 2 - 0.02, belt_z - 0.03, belt_z, **K)
-    sweep(G["alu"], P, width / 2 - 0.02, width / 2 + 0.05, belt_z - 0.20, belt_z + 0.08, **K); sweep(G["alu"], P, -width / 2 - 0.05, -width / 2 + 0.02, belt_z - 0.20, belt_z + 0.08, **K)
+    for R_ in ([] if not walls else (cut_runs(P, wall_cut) if wall_cut else [P])):
+        k_ = K if wall_cut is None else {}
+        sweep(G["alu"], R_, width / 2 - 0.02, width / 2 + 0.05, belt_z - 0.20, belt_z + 0.08, **k_); sweep(G["alu"], R_, -width / 2 - 0.05, -width / 2 + 0.02, belt_z - 0.20, belt_z + 0.08, **k_)
     sweep(G["inox"], P, -width / 2 + 0.02, width / 2 - 0.02, belt_z - 0.20, belt_z - 0.03, **K)
     d = np.r_[0, np.cumsum(np.hypot(np.diff(P[:, 0]), np.diff(P[:, 1])))]; nxt = 0.5
     for i in range(len(P)):
@@ -111,9 +123,30 @@ G = {"belt": Mesh(), "alu": Mesh(), "inox": Mesh(), "gomma": Mesh(), "light": Me
 X_END = 67.4; main_p = path([("l", X_END), ("a", -90, 1.65), ("l", 5.3)], (0, 0), 0)
 RD, RW = 0.766, 1.134; JX = [38.9 + 4.575 * k for k in range(6)]; GAP = 0.383     # la linea principale e' interrotta dove sta il RAT (0,766 m lungo la linea)
 edges = [(-1, JX[0] - GAP)] + [(JX[k] + GAP, JX[k + 1] - GAP) for k in range(5)] + [(JX[5] + GAP, X_END + 0.001)]
+IN = ((5.75, 12.25), (3.9, 8.5), (2.1, 5.1), (-2.1, 5.1), (-3.9, 8.75), (-5.75, 12.25), (-7.75, 15.75))
+DL = 0.07 / math.tan(math.radians(30))      # la sponda del nastro a 30 gradi esce dalla fascia della sponda principale dopo DL
+CUTS = [(j - 1.0, j + 1.0 + DL) for j in JX] + [(mx - 1.0 - DL, mx + 1.0) for _, mx in IN]
+def main_walls(x0, x1):
+    """Sponde della linea principale, interrotte ESATTAMENTE dove si innestano i nastri laterali (estremi calcolati, non campionati)."""
+    pts = [x0]
+    for a_, b_ in sorted(CUTS):
+        if b_ <= x0 or a_ >= x1: continue
+        pts += [max(a_, x0), min(b_, x1)]
+    pts.append(x1); runs = [(pts[i], pts[i + 1]) for i in range(0, len(pts), 2) if pts[i + 1] - pts[i] > 1e-6]
+    for a_, b_ in runs:
+        Pw = path([("l", b_ - a_)], (a_, 0.0), 0.0, step=0.05); w = W_MAIN
+        sweep(G["alu"], Pw, w / 2 - 0.02, w / 2 + 0.05, Z_TOP - 0.20, Z_TOP + 0.08); sweep(G["alu"], Pw, -w / 2 - 0.05, -w / 2 + 0.02, Z_TOP - 0.20, Z_TOP + 0.08)
+def wedge(xa, xb, sg):
+    """Cuneo di sponda che chiude l'angolo tra la sponda principale e la sponda del nastro a 30 gradi (nessuna fessura)."""
+    y0, y1 = sg * (W_MAIN / 2 - 0.02), sg * (W_MAIN / 2 + 0.05); z0, z1 = Z_TOP - 0.20, Z_TOP + 0.08
+    V = [(xa, y0, z0), (xb, y0, z0), (xb, y1, z0), (xa, y0, z1), (xb, y0, z1), (xb, y1, z1)]
+    G["alu"].add(V, [(0, 1, 2), (3, 5, 4), (0, 3, 4), (0, 4, 1), (1, 4, 5), (1, 5, 2), (2, 5, 3), (2, 3, 0)] if sg > 0 else [(0, 2, 1), (3, 4, 5), (0, 4, 3), (0, 1, 4), (1, 5, 4), (1, 2, 5), (2, 3, 5), (2, 0, 3)])
+for j in JX:
+    for sg_ in (1, -1): wedge(j + 1.0, j + 1.0 + DL, sg_)
+for ya_, mx_ in IN: wedge(mx_ - 1.0, mx_ - 1.0 - DL, 1 if ya_ > 0 else -1)
 for x0, x1 in edges:
-    sub = main_p[(main_p[:, 0] >= x0) & (main_p[:, 0] <= x1)]
-    if len(sub) > 2: conveyor(G, sub, W_MAIN, "belt", legs_every=2.0, kind="carton")
+    sub = path([("l", min(x1, X_END) - x0)], (x0, 0.0), 0.0, step=0.05)      # estremi esatti (nessun arrotondamento del campionamento)
+    if len(sub) > 2: conveyor(G, sub, W_MAIN, "belt", legs_every=2.0, kind="carton", walls=False); main_walls(x0, min(x1, X_END))
 conveyor(G, path([("a", -90, 1.65), ("l", 5.3)], (X_END, 0), 0), 1.0, "light", kind="env")
 # --- 6 uscite sopra e sotto: nastro a 30 gradi + curva a 90 gradi + tratto verticale (scuro poi chiaro) ---
 Y_END = 8.25
@@ -123,9 +156,9 @@ for jx in JX:
         conveyor(G, p1, W_BR, "belt", kind="carton", sk0=sg * RW / 2); conveyor(G, path([("l", 1.9)], (p1[-1, 0], y1), 90 * sg), W_BR, "belt")
         conveyor(G, path([("l", L2 - 1.9)], (p1[-1, 0], y1 + sg * 1.9), 90 * sg), W_BR, "light", kind="carton")
 # --- 7 canali in ingresso (3 sopra, 4 sotto) con raccordo a 30 gradi ---
-for ya, mx in ((5.75, 12.25), (3.9, 8.5), (2.1, 5.1), (-2.1, 5.1), (-3.9, 8.75), (-5.75, 12.25), (-7.75, 15.75)):
-    sg = 1 if ya > 0 else -1; segs = [("l", 2.2), ("a", -30 * sg, 1.0), ("l", (abs(ya) - E) / math.sin(math.radians(30)))]
-    p = path(segs, (0, ya), 0); p = shifted(p, mx - p[-1, 0], 0); conveyor(G, p, W_BR, "belt", kind="carton", sk1=sg * E)
+for ya, mx in IN:
+    sg = 1 if ya > 0 else -1; segs = [("l", 2.2), ("a", -30 * sg, 1.0), ("l", (abs(ya) - RW / 2) / math.sin(math.radians(30)))]
+    p = path(segs, (0, ya), 0); p = shifted(p, mx - p[-1, 0], 0); conveyor(G, p, W_BR, "belt", kind="carton", sk1=sg * RW / 2)
 # --- anello UNREAD (U sotto la linea) ---
 CY = -E - 0.1 - 1.7; loop = path([("a", 180, 1.7), ("l", 14.0), ("a", 180, 1.7)], (19.5, CY + 1.7), 180); conveyor(G, loop, W_BR, "belt", kind="carton")
 CARD = plastic("CARTONE", (0.30, 0.19, 0.09), rough=0.8, micro=0.0, bevel=False); CARD2 = plastic("CARTONE2", (0.36, 0.24, 0.12), rough=0.8, micro=0.0, bevel=False); ENV = plastic("BUSTA", (0.85, 0.85, 0.82), rough=0.6, micro=0.0, bevel=False)
@@ -157,6 +190,9 @@ VIEWS = {"L1": dict(az=0, el=58, lens=35, tgt=c0, dist=fit_dist(c0, 0, 58, 35, c
          "L2b": dict(az=0, el=58, lens=40, tgt=np.array([np.mean(JX), 0.0, 0.5]), dist=26.0),
          "L6": dict(az=-25, el=38, lens=50, tgt=np.array([JX[0], 0.0, Z_TOP + 0.1]), dist=4.2)}
 VIEWS["L2"] = dict(az=0, el=60, lens=50, tgt=np.array([JX[0] + 1.0, 0.0, 0.5]), dist=12.0)
+for nm, (tx, ty) in {"J0u": (JX[0], 1.0), "J0d": (JX[0], -1.0), "J5u": (JX[5], 1.0), "J5d": (JX[5], -1.0), "I1": (8.5, 0.9), "I4": (5.1, -0.75), "I7": (15.75, -0.9)}.items():
+    VIEWS[nm] = dict(az=0, el=88, lens=50, tgt=np.array([tx, ty, Z_TOP]), dist=(2.6 if nm.startswith('I') else 3.4))     # viste di verifica giunzioni (dall'alto)
+VIEWS["Z1"] = dict(az=0, el=55, lens=50, tgt=np.array([JX[0] + 1.0, 0.62, Z_TOP]), dist=1.1); VIEWS["Z2"] = dict(az=0, el=55, lens=50, tgt=np.array([JX[0] - 1.0, 0.62, Z_TOP]), dist=1.1)
 res = tuple(int(x) for x in a.res.split("x")); print(f"scena pronta {time.time()-t0:.0f}s", flush=True)
 for vn in a.views.split(","):
     v = VIEWS[vn]; ar, e = math.radians(v["az"]), math.radians(v["el"]); t = v["tgt"]
