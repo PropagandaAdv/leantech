@@ -118,6 +118,9 @@ def make_materials(hide_arrow=True):
         blu = plastic("BLU_UNICO", color("RETE_ACC"), rough=0.6, sss=0.0, micro=0.0, spec=0.2)   # un solo blu: tinta, saturazione, roughness uniformi, nessun bump/gradiente
         M["RETE_ACC"] = blu; M["PL_BLU"] = blu            # nastro blu + testate azzurre = stesso materiale
         M["GUIDA_INT"] = M["RETE_STD"]                    # guida interna: grigio scuro = materiale grigio esistente (da confermare)
+    if os.environ.get("PROFILE", "v2") == "v3":           # v3: nastro unico = STESSO materiale del riferimento PX0000381782 (RETE_STD), niente pattern/moduli/pattini
+        blu = plastic("BLU_UNICO", color("RETE_ACC"), rough=0.6, sss=0.0, micro=0.0, spec=0.2); M["PL_BLU"] = blu; M["GUIDA_INT"] = M["RETE_STD"]
+        M["RETE_ACC"] = M["RETE_STD"]; M["RETE_FRE"] = M["RETE_STD"]
     return M
 
 def build_objects(code, M, hide_arrow=True):
