@@ -10,3 +10,4 @@ work/video_frames/
 output/consegna/*.zip
 __pycache__/
 render_v3_nastro-unificato_2026-12-09/**/*.png
+*.zip
