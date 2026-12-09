@@ -6,7 +6,7 @@ import facemat, scene
 from PIL import Image, ImageDraw
 
 code = sys.argv[1]; target = int(sys.argv[2]) if len(sys.argv) > 2 else 400000
-OUT = f"output/web/{code}.glb"; os.makedirs("output/web", exist_ok=True); os.makedirs("work/tex", exist_ok=True)
+_OD = os.environ.get("GLBOUT", "output/web"); OUT = f"{_OD}/{code}.glb"; os.makedirs(_OD, exist_ok=True); os.makedirs("work/tex", exist_ok=True)
 PBR = {"ALU6061": ((0.62, 0.645, 0.69), 1.0, 0.52), "INOX": ((0.36, 0.335, 0.30), 1.0, 0.52), "INOX_VITE": ((0.50, 0.48, 0.45), 1.0, 0.45),
        "GOMMA": ((0.012, 0.012, 0.012), 0.0, 0.72), "PL_SENSORE": ((0.03, 0.03, 0.035), 0.0, 0.3)}
 V2 = os.environ.get("PROFILE", "v2") in ("v2", "v3"); V3 = os.environ.get("PROFILE") == "v3"
