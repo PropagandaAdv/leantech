@@ -23,7 +23,7 @@ def pose(t):
     return last
 box = bpy.data.objects["collo_deviato"]; yb = RW / 2; x0 = JX[0]; u30 = np.array([math.cos(math.radians(30)), math.sin(math.radians(30))])
 # percorso: A dritto sulla linea -> B traslazione a 90 gradi sul RAT -> sul nastro a 30 gradi (il collo si allinea al nastro solo una volta sul nastro)
-PTS = [(np.array([x0 - 2.0, 0.0]), np.array([x0, 0.0])), (np.array([x0, 0.0]), np.array([x0, yb + 0.15])), (np.array([x0, yb + 0.15]), np.array([x0, yb + 0.15]) + u30 * 1.0)]
+PTS = [(np.array([x0 - 2.0, 0.0]), np.array([x0, 0.0])), (np.array([x0, 0.0]), np.array([x0, yb])), (np.array([x0, yb]), np.array([x0, yb]) + u30 * 1.0)]
 LEN = [float(np.linalg.norm(b - a_)) for a_, b in PTS]; TOT = sum(LEN)
 def tz(u, ta=0.10):
     v = 1.0 / (1.0 - ta); return 0.5 * v / ta * u * u if u < ta else (0.5 * v * ta + v * (u - ta) if u < 1 - ta else 1 - 0.5 * v / ta * (1 - u) ** 2)

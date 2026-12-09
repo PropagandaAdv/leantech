@@ -26,25 +26,31 @@ class Mesh:
     def __init__(s): s.V = []; s.F = []
     def add(s, V, F): o = len(s.V); s.V += [tuple(v) for v in V]; s.F += [tuple(o + i for i in f) for f in F]
 def sweep(m, P, a, b, z0, z1, sk0=None, sk1=None):
-    """Prisma chiuso lungo il percorso tra offset laterali a..b e quote z0..z1. sk0/sk1: testata/coda tagliata sul piano y=sk (parallelogramma, angolo del nastro invariato)."""
+    """Prisma chiuso lungo il percorso tra offset laterali a..b e quote z0..z1. sk0/sk1: testata/coda tagliata dal piano y=sk (parallelogramma, angolo del nastro invariato):
+    il prisma pieno viene tagliato con un piano (trimesh, con tappo) -> nessun triangolo degenere."""
     n = len(P); nx, ny = -np.sin(P[:, 2]), np.cos(P[:, 2]); V = []
-    def pt(i, off, sk):
-        x, y = P[i, 0] + nx[i] * off, P[i, 1] + ny[i] * off
-        if sk is not None and abs(math.sin(P[i, 2])) > 0.2 and (i in (0, n - 1) or (y - sk) * math.sin(P[i, 2]) * (1 if i < n // 2 else -1) < 0): t = (sk - y) / math.sin(P[i, 2]); x += math.cos(P[i, 2]) * t; y = sk
-        return x, y
-    for off, z in ((a, z1), (b, z1), (b, z0), (a, z0)): V += [pt(i, off, sk0 if i < n // 2 else sk1) + (z,) for i in range(n)]
+    for off, z in ((a, z1), (b, z1), (b, z0), (a, z0)): V += [(P[i, 0] + nx[i] * off, P[i, 1] + ny[i] * off, z) for i in range(n)]
     F = []
     for k in range(4):
         k2 = (k + 1) % 4
         for i in range(n - 1): F.append((k * n + i, k * n + i + 1, k2 * n + i + 1, k2 * n + i))
-    F.append((0, n, n + 0, 0)); F = [f for f in F if len(set(f)) == 4]
+    F = [f for f in F if len(set(f)) == 4]
     F.append((3 * n, 2 * n, 1 * n, 0)); F.append((n - 1, n + n - 1, 2 * n + n - 1, 3 * n + n - 1))
-    m.add(V, [(f[0], f[1], f[2]) for f in F] + [(f[0], f[2], f[3]) for f in F if len(set(f)) == 4])
+    T = [(f[0], f[1], f[2]) for f in F] + [(f[0], f[2], f[3]) for f in F if len(set(f)) == 4]
+    sk = sk0 if sk0 is not None else sk1
+    if sk is not None:
+        import trimesh
+        tm = trimesh.Trimesh(np.array(V, float), np.array(T), process=True)
+        if not tm.is_watertight: tm.fix_normals()
+        out = trimesh.intersections.slice_mesh_plane(tm, plane_normal=(0, 1.0 if sk > 0 else -1.0, 0), plane_origin=(0, sk, 0), cap=tm.is_watertight)
+        if len(out.faces): m.add([tuple(v) for v in out.vertices], [tuple(f) for f in out.faces]); return
+    m.add(V, T)
 def box(m, cx, cy, z0, z1, sx, sy):
     V = [(cx + dx * sx / 2, cy + dy * sy / 2, z) for z in (z0, z1) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     m.add(V, [(0, 2, 1), (0, 3, 2), (4, 5, 6), (4, 6, 7), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7)])
 def to_obj(name, m, mat, smooth=True):
-    me = bpy.data.meshes.new(name); me.from_pydata(m.V, [], m.F); me.update(); ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    me = bpy.data.meshes.new(name); me.from_pydata(m.V, [], m.F); me.update()
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
     ob.data.materials.append(mat)
     if smooth: bpy.context.view_layer.objects.active = ob; bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
     return ob
@@ -77,13 +83,13 @@ def cut_runs(P, cuts):
         elif cur: runs.append(P[cur]); cur = []
     if cur: runs.append(P[cur])
     return [r for r in runs if len(r) > 1]
-def conveyor(G, P, width, belt="belt", legs_every=2.0, belt_z=Z_TOP, kind=None, sk0=None, sk1=None, wall_cut=None, walls=True):
+def conveyor(G, P, width, belt="belt", legs_every=2.0, belt_z=Z_TOP, kind=None, sk0=None, sk1=None, wall_cut=None, walls=True, dz=0.0):
     """Nastro: piano + 2 fiancate alluminio + corpo/gambe inox lungo il percorso P."""
     K = dict(sk0=sk0, sk1=sk1)
-    sweep(G[belt], P, -width / 2 + 0.02, width / 2 - 0.02, belt_z - 0.03, belt_z, **K)
+    sweep(G[belt], P, -width / 2 + 0.02, width / 2 - 0.02, belt_z - 0.03 - dz, belt_z - dz, **K)
     for R_ in ([] if not walls else (cut_runs(P, wall_cut) if wall_cut else [P])):
         k_ = K if wall_cut is None else {}
-        sweep(G["alu"], R_, width / 2 - 0.02, width / 2 + 0.05, belt_z - 0.20, belt_z + 0.08, **k_); sweep(G["alu"], R_, -width / 2 - 0.05, -width / 2 + 0.02, belt_z - 0.20, belt_z + 0.08, **k_)
+        sweep(G["alu"], R_, width / 2 - 0.02, width / 2 + 0.05, belt_z - 0.20, belt_z + 0.08 - dz, **k_); sweep(G["alu"], R_, -width / 2 - 0.05, -width / 2 + 0.02, belt_z - 0.20, belt_z + 0.08 - dz, **k_)
     sweep(G["inox"], P, -width / 2 + 0.02, width / 2 - 0.02, belt_z - 0.20, belt_z - 0.03, **K)
     d = np.r_[0, np.cumsum(np.hypot(np.diff(P[:, 0]), np.diff(P[:, 1])))]; nxt = 0.5
     for i in range(len(P)):
@@ -140,10 +146,12 @@ def wedge(xa, xb, sg):
     """Cuneo di sponda che chiude l'angolo tra la sponda principale e la sponda del nastro a 30 gradi (nessuna fessura)."""
     y0, y1 = sg * (W_MAIN / 2 - 0.02), sg * (W_MAIN / 2 + 0.05); z0, z1 = Z_TOP - 0.20, Z_TOP + 0.08
     V = [(xa, y0, z0), (xb, y0, z0), (xb, y1, z0), (xa, y0, z1), (xb, y0, z1), (xb, y1, z1)]
-    G["alu"].add(V, [(0, 1, 2), (3, 5, 4), (0, 3, 4), (0, 4, 1), (1, 4, 5), (1, 5, 2), (2, 5, 3), (2, 3, 0)] if sg > 0 else [(0, 2, 1), (3, 4, 5), (0, 4, 3), (0, 1, 4), (1, 5, 4), (1, 2, 5), (2, 3, 5), (2, 0, 3)])
+    fa = [(0, 1, 2), (3, 5, 4), (0, 3, 4), (0, 4, 1), (1, 4, 5), (1, 5, 2), (2, 5, 3), (2, 3, 0)]
+    if sg * (xb - xa) < 0: fa = [(a_, c_, b_) for a_, b_, c_ in fa]       # orientamento facce coerente (cuneo specchiato)
+    G["alu"].add(V, fa)
 for j in JX:
     for sg_ in (1, -1): wedge(j + 1.0, j + 1.0 + DL, sg_)
-for ya_, mx_ in IN: wedge(mx_ - 1.0, mx_ - 1.0 - DL, 1 if ya_ > 0 else -1)
+for ya_, mx_ in (IN if not os.environ.get('NOWI') else []): wedge(mx_ - 1.0, mx_ - 1.0 - DL, 1 if ya_ > 0 else -1)
 for x0, x1 in edges:
     sub = path([("l", min(x1, X_END) - x0)], (x0, 0.0), 0.0, step=0.05)      # estremi esatti (nessun arrotondamento del campionamento)
     if len(sub) > 2: conveyor(G, sub, W_MAIN, "belt", legs_every=2.0, kind="carton", walls=False); main_walls(x0, min(x1, X_END))
@@ -153,18 +161,29 @@ Y_END = 8.25
 for jx in JX:
     for sg in (1, -1):
         h0 = 30 * sg; p1 = path([("l", 3.2), ("a", 60 * sg, 1.6)], (jx, sg * RW / 2), h0); y1 = p1[-1, 1]; L2 = abs(sg * Y_END - y1)
-        conveyor(G, p1, W_BR, "belt", kind="carton", sk0=sg * RW / 2); conveyor(G, path([("l", 1.9)], (p1[-1, 0], y1), 90 * sg), W_BR, "belt")
+        conveyor(G, p1, W_BR, "belt", kind="carton", sk0=sg * (RW / 2 - 0.003), dz=0.002); conveyor(G, path([("l", 1.9)], (p1[-1, 0], y1), 90 * sg), W_BR, "belt")
         conveyor(G, path([("l", L2 - 1.9)], (p1[-1, 0], y1 + sg * 1.9), 90 * sg), W_BR, "light", kind="carton")
 # --- 7 canali in ingresso (3 sopra, 4 sotto) con raccordo a 30 gradi ---
 for ya, mx in IN:
     sg = 1 if ya > 0 else -1; segs = [("l", 2.2), ("a", -30 * sg, 1.0), ("l", (abs(ya) - RW / 2) / math.sin(math.radians(30)))]
-    p = path(segs, (0, ya), 0); p = shifted(p, mx - p[-1, 0], 0); conveyor(G, p, W_BR, "belt", kind="carton", sk1=sg * RW / 2)
+    p = path(segs, (0, ya), 0); p = shifted(p, mx - p[-1, 0], 0); conveyor(G, p, W_BR, "belt", kind="carton", sk1=sg * (RW / 2 - 0.003), dz=0.002)
 # --- anello UNREAD (U sotto la linea) ---
 CY = -E - 0.1 - 1.7; loop = path([("a", 180, 1.7), ("l", 14.0), ("a", 180, 1.7)], (19.5, CY + 1.7), 180); conveyor(G, loop, W_BR, "belt", kind="carton")
 CARD = plastic("CARTONE", (0.30, 0.19, 0.09), rough=0.8, micro=0.0, bevel=False); CARD2 = plastic("CARTONE2", (0.36, 0.24, 0.12), rough=0.8, micro=0.0, bevel=False); ENV = plastic("BUSTA", (0.85, 0.85, 0.82), rough=0.6, micro=0.0, bevel=False)
+if os.environ.get('DBG'):
+    Va = np.array(G['alu'].V); Fa = np.array(G['alu'].F); seen = {}
+    for f in Fa:
+        t = Va[f]
+        if 7.6 < t[:,0].mean() < 8.4 and t[:,2].max() > 0.8:
+            key = (round(float(t[:,1].min()),2), round(float(t[:,1].max()),2)); seen[key] = seen.get(key, 0) + 1
+    print('ALU y-ranges in x7.6-8.4:', [kv for kv in sorted(seen.items()) if abs(kv[0][0]) < 1.2])
+if os.environ.get("DIFFALU"): M["ALU6061"] = plastic("ALUD", (0.8, 0.82, 0.85), rough=0.4, micro=0.0, bevel=False)
 mats = {"carton": CARD, "carton2": CARD2, "env": ENV, "belt": M["RETE_STD"], "alu": M["ALU6061"], "inox": M["INOX"], "gomma": M["GOMMA"], "light": M["PL_GRIGIO"]}
 for k, m in G.items():
-    if m.V: to_obj("lay_" + k, m, mats[k], smooth=k not in ("carton", "carton2", "env"))
+    if k in os.environ.get('HIDE','').split(','): continue
+    if m.V and os.environ.get('DBGCOL'):
+        _c = {'belt':(1,0,0,1),'alu':(0,1,0,1),'inox':(0,0,1,1),'light':(1,1,0,1),'gomma':(1,0,1,1)}.get(k,(0.5,0.5,0.5,1)); _m = bpy.data.materials.new('dbg'+k); _m.use_nodes = True; _m.node_tree.nodes.clear(); _e = _m.node_tree.nodes.new('ShaderNodeEmission'); _e.inputs[0].default_value = _c; _o = _m.node_tree.nodes.new('ShaderNodeOutputMaterial'); _m.node_tree.links.new(_e.outputs[0], _o.inputs[0]); to_obj('lay_' + k, m, _m, smooth=False)
+    elif m.V: to_obj("lay_" + k, m, mats[k], smooth=k not in ("carton", "carton2", "env"))
 # --- RAT reale nei 6 incroci (istanze collegate) ---
 V, N, fams, lo, hi = rat_mesh(); c = (lo + hi) / 2; rat_objs = []
 for fam, Fm in fams.items():
@@ -192,13 +211,49 @@ VIEWS = {"L1": dict(az=0, el=58, lens=35, tgt=c0, dist=fit_dist(c0, 0, 58, 35, c
 VIEWS["L2"] = dict(az=0, el=60, lens=50, tgt=np.array([JX[0] + 1.0, 0.0, 0.5]), dist=12.0)
 for nm, (tx, ty) in {"J0u": (JX[0], 1.0), "J0d": (JX[0], -1.0), "J5u": (JX[5], 1.0), "J5d": (JX[5], -1.0), "I1": (8.5, 0.9), "I4": (5.1, -0.75), "I7": (15.75, -0.9)}.items():
     VIEWS[nm] = dict(az=0, el=88, lens=50, tgt=np.array([tx, ty, Z_TOP]), dist=(2.6 if nm.startswith('I') else 3.4))     # viste di verifica giunzioni (dall'alto)
+for nm_, (tx_, ty_) in {"C0": (8.5 - 0.0, 1.3), "C3": (5.1, -1.3)}.items(): VIEWS[nm_] = dict(az=0, el=75, lens=50, tgt=np.array([tx_, ty_, Z_TOP]), dist=3.2)
+VIEWS["C9"] = dict(az=0, el=60, lens=40, tgt=np.array([8.5, 1.5, Z_TOP]), dist=9.0)
+VIEWS["C1"] = dict(az=0, el=62, lens=50, tgt=np.array([8.5, 0.75, Z_TOP]), dist=2.6)
+VIEWS["C3b"] = dict(az=-35, el=28, lens=50, tgt=np.array([7.3, 0.6, Z_TOP]), dist=2.2)
+VIEWS["C2"] = dict(az=0, el=62, lens=50, tgt=np.array([7.3, 0.75, Z_TOP]), dist=1.8)
 VIEWS["Z1"] = dict(az=0, el=55, lens=50, tgt=np.array([JX[0] + 1.0, 0.62, Z_TOP]), dist=1.1); VIEWS["Z2"] = dict(az=0, el=55, lens=50, tgt=np.array([JX[0] - 1.0, 0.62, Z_TOP]), dist=1.1)
+# verifica giunzioni (zoom 200%): 2 angoli (monte/valle) x 6 uscite x 2 lati + 2 angoli x 7 ingressi
+JV = []
+for k, jx in enumerate(JX):
+    for sg_ in (1, -1):
+        for dx_ in (-1.0, 1.0): JV.append((f"VO{k}{'u' if sg_ > 0 else 'd'}{'m' if dx_ < 0 else 'v'}", jx + dx_, sg_ * 0.62))
+for k, (ya_, mx_) in enumerate(IN):
+    for dx_ in (-1.0, 1.0): JV.append((f"VI{k}{'u' if ya_ > 0 else 'd'}{'m' if dx_ < 0 else 'v'}", mx_ + dx_, (1 if ya_ > 0 else -1) * 0.62))
+for nm_, tx_, ty_ in JV: VIEWS[nm_] = dict(az=0, el=55, lens=50, tgt=np.array([tx_, ty_, Z_TOP]), dist=1.1)
 res = tuple(int(x) for x in a.res.split("x")); print(f"scena pronta {time.time()-t0:.0f}s", flush=True)
 for vn in a.views.split(","):
     v = VIEWS[vn]; ar, e = math.radians(v["az"]), math.radians(v["el"]); t = v["tgt"]
     loc = (t[0] + v["dist"] * math.cos(e) * math.sin(ar), t[1] - v["dist"] * math.cos(e) * math.cos(ar), t[2] + v["dist"] * math.sin(e))
     for o in [o for o in bpy.data.objects if o.type == "CAMERA"]: bpy.data.objects.remove(o)
     cam_look(loc, tuple(t), v["lens"]); place_cyc(cyc, v["az"], t, 0.0); t1 = time.time()
+    if os.environ.get('NOSH'):
+        for o_ in bpy.data.objects:
+            if o_.name.startswith('lay_'): o_.visible_shadow = False
+    if os.environ.get('DBGUP'):
+        from mathutils import Vector
+        dg = bpy.context.evaluated_depsgraph_get()
+        for L_ in [o for o in bpy.data.objects if o.type == 'LIGHT']:
+            wm = L_.matrix_world; print('LIGHT', L_.name, L_.data.type, tuple(round(c, 2) for c in wm.translation), 'dir', tuple(round(c, 2) for c in (wm.to_quaternion() @ Vector((0, 0, -1)))), 'E', L_.data.energy, flush=True)
+            for (X, Y) in ((7.8, 0.60), (8.1, 0.64)):
+                P0 = Vector((X, Y, 0.752)); d_ = (-(wm.to_quaternion() @ Vector((0, 0, -1)))) if L_.data.type == 'SUN' else (wm.translation - P0).normalized()
+                ok, hp, nm, idx, ob, mx = bpy.context.scene.ray_cast(dg, P0, d_)
+                print('  SHADOWRAY', X, Y, '->', ob.name if ob else None, (tuple(round(c, 2) for c in hp) if ok else None), 'normal', (tuple(round(c, 2) for c in nm) if ok else None), flush=True)
+        for (X, Y) in ((7.8, 0.60), (8.1, 0.60), (8.1, 0.70), (7.0, 0.30), (9.8, 0.60)):
+            for dv in ((0, 0, 1), (0.3, -0.3, 1), (-0.3, 0.3, 1), (0, 0.5, 1), (0, -0.5, 1)):
+                ok, hp, nm, idx, ob, mx = bpy.context.scene.ray_cast(dg, Vector((X, Y, 0.76)), Vector(dv).normalized())
+                print('UP', X, Y, dv, '->', ob.name if ob else None, (tuple(round(c, 2) for c in hp) if ok else None), flush=True)
+    if os.environ.get('DBGRAY'):
+        from mathutils import Vector
+        dg = bpy.context.evaluated_depsgraph_get()
+        for X in (7.2, 7.5, 7.8, 8.1, 8.4, 8.9):
+            for (Y, Z) in ((0.60, 0.83), (0.60, 0.70)):
+                P = Vector((X, Y, Z)); d_ = (P - Vector(loc)).normalized(); ok, hp, nm, idx, ob, mx = bpy.context.scene.ray_cast(dg, Vector(loc), d_)
+                print('RAY', X, Y, Z, '->', ob.name if ob else None, tuple(round(c, 2) for c in hp) if ok else None, tuple(round(c, 2) for c in nm) if ok else None, flush=True)
     tg = "4K" if res[0] >= 3840 else "FHD"; fn = os.path.join(a.out, f"layout_{vn}_{tg}{a.tag}")
     render(fn + (".png" if a.masters else ".jpg"), res, a.samples, False, "PNG" if a.masters else "JPEG", "16" if a.masters else "8"); print(f"{vn} {tg} {time.time()-t1:.0f}s", flush=True)
 if a.glb:
