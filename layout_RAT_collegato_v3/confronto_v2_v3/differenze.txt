@@ -1,0 +1,6 @@
+frame 0 (inizio, vista intera): 0.17% pixel con differenza >40/255, bbox (np.int64(569), np.int64(527), np.int64(1026), np.int64(639))
+frame 60 (transizione verso la zona RAT): 1.59% pixel con differenza >40/255, bbox (np.int64(0), np.int64(478), np.int64(891), np.int64(991))
+frame 110 (zona RAT (ingresso anello a sinistra)): 1.38% pixel con differenza >40/255, bbox (np.int64(0), np.int64(399), np.int64(485), np.int64(578))
+frame 160 (primo collo sul RAT): 4.96% pixel con differenza >40/255, bbox (np.int64(0), np.int64(510), np.int64(1022), np.int64(948))
+frame 185 (collo deviato a 30 gradi): 4.76% pixel con differenza >40/255, bbox (np.int64(191), np.int64(365), np.int64(1052), np.int64(957))
+frame 235 (fine, primo piano RAT): 6.08% pixel con differenza >40/255, bbox (np.int64(790), np.int64(85), np.int64(1464), np.int64(779))
